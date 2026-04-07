@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Modern HTML Calculator</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f4f4f9; margin: 0; }
+        .calc { background: #333; padding: 20px; border-radius: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); width: 300px; }
+        #display { width: 100%; height: 50px; font-size: 24px; text-align: right; margin-bottom: 15px; padding: 10px; box-sizing: border-box; border: none; border-radius: 5px; background: #eee; }
+        .buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        button { padding: 15px; font-size: 18px; border: none; border-radius: 5px; cursor: pointer; transition: 0.2s; }
+        button:hover { background: #ddd; }
+        .operator { background: #f39c12; color: white; }
+        .operator:hover { background: #e67e22; }
+        .equals { background: #27ae60; color: white; grid-column: span 2; }
+        .equals:hover { background: #2ecc71; }
+        .clear { background: #c0392b; color: white; }
+    </style>
+    <title>Über mich</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+        <a href="../index.html" class="hover-effect">Home</a>
+        <a href="uebermich.html" class="hover-effect">Über mich</a>
+        <a href="calculator.html"class="hover-effect">Calculator</a>
+        </nav>
+    </header>
+
+<div class="calc">
+    <input type="text" id="display" disabled>
+    <div class="buttons">
+        <button class="clear" onclick="clearScreen()">C</button>
+        <button onclick="backspace()">DEL</button>
+        <button class="operator" onclick="addToDisplay('/')">÷</button>
+        <button class="operator" onclick="addToDisplay('*')">×</button>
+        
+        <button onclick="addToDisplay('7')">7</button>
+        <button onclick="addToDisplay('8')">8</button>
+        <button onclick="addToDisplay('9')">9</button>
+        <button class="operator" onclick="addToDisplay('-')">-</button>
+        
+        <button onclick="addToDisplay('4')">4</button>
+        <button onclick="addToDisplay('5')">5</button>
+        <button onclick="addToDisplay('6')">6</button>
+        <button class="operator" onclick="addToDisplay('+')">+</button>
+        
+        <button onclick="addToDisplay('1')">1</button>
+        <button onclick="addToDisplay('2')">2</button>
+        <button onclick="addToDisplay('3')">3</button>
+        <button onclick="calculate()" class="equals">=</button>
+        
+        <button onclick="addToDisplay('0')" style="grid-column: span 2;">0</button>
+        <button onclick="addToDisplay('.')">.</button>
+    </div>
+</div>
+
+<script>
+    const display = document.getElementById('display');
+
+    function addToDisplay(input) {
+        display.value += input;
+    }
+
+    function clearScreen() {
+        display.value = "";
+    }
+
+    function backspace() {
+        display.value = display.value.slice(0, -1);
+    }
+
+    function calculate() {
+        try {
+            // eval berechnet den String im Display
+            display.value = eval(display.value);
+        } catch (error) {
+            display.value = "Fehler";
+        }
+    }
+</script>
+
+</body>
+</html>
